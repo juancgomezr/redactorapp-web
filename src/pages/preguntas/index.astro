@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const titulo = 'Preguntas frecuentes sobre RedactorApp';
+const descripcion =
+  'Respuestas sobre RedactorApp: cómo funciona el dictado, el celular con QR, fotos y PDF, privacidad de los datos, plantillas, planes y patrocinio de residentes.';
+
+const grupos: { id: string; nombre: string; preguntas: [string, string][] }[] = [
+  {
+    id: 'general',
+    nombre: 'Lo básico',
+    preguntas: [
+      ['¿Qué es RedactorApp?', 'Es una herramienta para médicos que convierte su dictado, las fotos y los PDF de los estudios en texto clínico organizado por secciones y bien redactado, listo para copiar a la historia clínica.'],
+      ['¿Necesito instalar algo?', 'No. Funciona en el navegador del computador, y el celular se conecta escaneando un código QR que abre una página en su navegador.'],
+      ['¿Reemplaza mi sistema de historia clínica?', 'No. RedactorApp redacta el texto y usted lo copia al sistema de historia clínica que ya usa en su clínica o consultorio.'],
+      ['¿Sirve para mi especialidad?', 'Sí. Es multiespecialidad: elija su especialidad en Mi Perfil y la IA redacta con ese vocabulario. Además puede subir sus propias plantillas.'],
+      ['¿Qué documentos puedo hacer?', 'Consulta, evolución diaria, descripción quirúrgica y respuesta a interconsulta, cada uno con su módulo.'],
+    ],
+  },
+  {
+    id: 'uso',
+    nombre: 'Dictado, fotos y PDF',
+    preguntas: [
+      ['¿Tengo que dictar en un orden especial?', 'No. En el modo de 1 audio puede hablar libremente y RedactorApp ubica cada dato en su sección. Si prefiere, use el modo por secciones y grabe cada parte por separado.'],
+      ['¿La IA inventa información?', 'No completa lo que usted no mencionó: si una sección no aparece en el dictado, queda vacía para que usted la revise. Igual, revise siempre el texto antes de copiarlo.'],
+      ['¿Puedo subir fotos y PDF de estudios?', 'Sí. Puede fotografiar laboratorios, ecografías o epicrisis desde el celular, subir PDF de hasta 50 MB o pegar un pantallazo. El texto pasa a la sección de resultados.'],
+      ['¿Cómo uso el celular?', 'En el módulo abierto en el computador haga clic en Captura desde celular, escanee el QR, grabe o tome la foto y toque Enviar al computador. El enlace vence a los 30 minutos.'],
+      ['¿Lee los insumos de la hoja de gasto?', 'En la descripción quirúrgica puede agregar la foto de la hoja de gasto de procedimientos complejos, como la reparación endovascular de aorta, para que los insumos queden en la descripción.'],
+      ['¿Cómo paso el texto a mi historia clínica?', 'Copie una sección, varias seleccionadas o todo el documento, y péguelo en su sistema. También puede exportar la consulta a Word.'],
+    ],
+  },
+  {
+    id: 'privacidad',
+    nombre: 'Privacidad y datos',
+    preguntas: [
+      ['¿Qué pasa con lo que dicto?', 'Lo que dicta mientras trabaja es un borrador temporal que expira automáticamente. Guardarlo en el expediente es opcional.'],
+      ['¿Se guardan los audios?', 'No. Los audios se eliminan después de procesarse, y la sesión del celular se cierra sola.'],
+      ['¿Dónde quedan los datos que sí guardo?', 'Si su grupo usa el expediente, los datos clínicos se guardan cifrados y solo después de aceptar el consentimiento de almacenamiento.'],
+      ['¿Quién ve mis pacientes?', 'Los miembros activos de su grupo, según su rol. Usted decide a quién invita y puede desactivar a un miembro cuando quiera.'],
+    ],
+  },
+  {
+    id: 'planes',
+    nombre: 'Planes y equipo',
+    preguntas: [
+      ['¿Qué planes hay?', 'Solo, para el especialista que trabaja por su cuenta; Equipo, con hasta 5 auxiliares patrocinados; y Clínica, con auxiliares ilimitados. Los precios se ven dentro de la app, en la sección de planes.'],
+      ['¿Cómo funciona el patrocinio de residentes y fellows?', 'El especialista paga su plan y desde Mi Grupo invita a sus residentes, fellows o médicos hospitalarios. Ellos usan RedactorApp sin pagar una cuenta aparte.'],
+      ['¿Qué pasa cuando un residente termina su rotación?', 'Desde Mi Grupo lo desactiva o lo elimina, y ese cupo queda libre para el siguiente.'],
+      ['¿Puedo tener personal administrativo?', 'Sí. Al invitar a alguien puede asignarle el rol administrativo.'],
+    ],
+  },
+  {
+    id: 'cuenta',
+    nombre: 'Cuenta y soporte',
+    preguntas: [
+      ['Olvidé mi contraseña, ¿qué hago?', 'En la pantalla de ingreso use la opción para recuperarla. Le llega un enlace a su correo para crear una nueva.'],
+      ['No me llegó el correo de verificación', 'Revise la carpeta de correo no deseado. El enlace de verificación activa la cuenta la primera vez.'],
+      ['¿Cómo reporto un error?', 'Abra Reportes en el menú desde la página donde ocurrió, describa el problema y, si puede, agregue un pantallazo. Desde ahí sigue el estado del reporte.'],
+      ['¿Hay asistente en Telegram?', 'Sí. Si su grupo usa expedientes y rondas, vincule Telegram desde Mi Perfil y consulte sus pacientes con /ronda, por texto o nota de voz.'],
+    ],
+  },
+];
+
+const esquema = [
+  {
+    '@type': 'FAQPage',
+    mainEntity: grupos.flatMap((g) =>
+      g.preguntas.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    ),
+  },
+];
+---
+
+<Base titulo={titulo} descripcion={descripcion} activo="preguntas" esquema={esquema}>
+  <section class="cab">
+    <div class="wrap">
+      <p class="migas"><a href="/">Inicio</a> / Preguntas frecuentes</p>
+      <span class="k">Preguntas frecuentes</span>
+      <h1>Lo que más nos preguntan</h1>
+      <p>Respuestas cortas. Para ver cada flujo paso a paso, vaya a la <a href="/ayuda/" style="color:var(--blue2)">ayuda</a>.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:48px">
+    <div class="wrap faq">
+      <div class="cats">{grupos.map((g) => <a href={`#${g.id}`}>{g.nombre}</a>)}</div>
+      {
+        grupos.map((g) => (
+          <div class="faqgrupo" id={g.id}>
+            <h2>{g.nombre}</h2>
+            {g.preguntas.map(([q, a]) => (
+              <details>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        ))
+      }
+      <div class="otra">
+        <h2 style="font-size:26px">¿Listo para probarlo?</h2>
+        <p>Cree su cuenta y dicte su primera consulta.</p>
+        <div class="ctas"><a class="btn btn-p" href="https://app.redactorapp.com/accounts/register/">Crear mi cuenta</a><a class="btn btn-g" href="/ayuda/">Ver la ayuda</a></div>
+      </div>
+    </div>
+  </section>
+</Base>

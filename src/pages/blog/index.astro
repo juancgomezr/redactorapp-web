@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import TarjetasBlog from '../../components/TarjetasBlog.astro';
+import { articulos, slugEtiqueta } from '../../data/blog';
+
+const lista = await articulos();
+const etiquetas = [...new Set(lista.flatMap((a) => a.data.etiquetas))].sort();
+const titulo = 'Blog de RedactorApp: documentación clínica sin quitarle tiempo al paciente';
+const descripcion = 'Artículos para médicos sobre cómo escribir mejores historias clínicas, evoluciones y descripciones quirúrgicas en menos tiempo, y cómo usar la IA con criterio.';
+---
+
+<Base titulo={titulo} descripcion={descripcion} activo="blog"
+  esquema={[{ '@type': 'Blog', '@id': 'https://redactorapp.com/blog/', name: 'Blog de RedactorApp', description: descripcion, inLanguage: 'es' }]}>
+  <section class="cab">
+    <div class="wrap">
+      <p class="migas"><a href="/">Inicio</a> / Blog</p>
+      <span class="k">Blog</span>
+      <h1>Documentación clínica, mejor y en menos tiempo</h1>
+      <p>Ideas prácticas para la consulta, la ronda y el quirófano.</p>
+      {etiquetas.length > 0 && (
+        <div class="cats" style="justify-content:flex-start;margin:22px 0 0">
+          {etiquetas.map((t) => <a href={`/blog/tema/${slugEtiqueta(t)}/`}>{t}</a>)}
+        </div>
+      )}
+    </div>
+  </section>
+  <section style="padding-top:56px">
+    <div class="wrap">
+      {lista.length > 0 ? <TarjetasBlog lista={lista} destacar /> : <p style="color:var(--mut)">Pronto publicaremos los primeros artículos.</p>}
+    </div>
+  </section>
+</Base>

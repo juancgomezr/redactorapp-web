@@ -1,0 +1,44 @@
+name: Publicar sitio
+
+# Construye el sitio cada vez que cambia main (incluidos los artículos que publica
+# la fábrica de contenido) y deja el resultado en la rama "publicado".
+# El VPS de RedactorApp revisa esa rama cada 2 minutos y copia los cambios
+# a /var/www/redactorapp-landing (ver deploy/actualizar.sh).
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md']
+  workflow_dispatch:
+  schedule:
+    # Una vez al día, para que salgan los artículos programados con fecha futura
+    - cron: '15 11 * * *'
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Subir a la rama publicado
+        run: |
+          cd dist
+          git init -q -b publicado
+          git config user.name "juancgomezr"
+          git config user.email "juancgomezr@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Sitio construido desde ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" publicado

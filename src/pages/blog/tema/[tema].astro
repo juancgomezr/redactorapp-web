@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TarjetasBlog from '../../../components/TarjetasBlog.astro';
+import { articulos, slugEtiqueta } from '../../../data/blog';
+
+export async function getStaticPaths() {
+  const lista = await articulos();
+  const temas = [...new Set(lista.flatMap((a) => a.data.etiquetas))];
+  return temas.map((t) => ({ params: { tema: slugEtiqueta(t) }, props: { nombre: t, lista: lista.filter((a) => a.data.etiquetas.includes(t)) } }));
+}
+const { nombre, lista } = Astro.props;
+---
+
+<Base titulo={`${nombre}: artículos del blog de RedactorApp`} descripcion={`Artículos para médicos sobre ${nombre.toLowerCase()}.`} activo="blog">
+  <section class="cab"><div class="wrap"><p class="migas"><a href="/">Inicio</a> / <a href="/blog/">Blog</a></p><h1>{nombre}</h1></div></section>
+  <section style="padding-top:56px"><div class="wrap"><TarjetasBlog lista={lista} /></div></section>
+</Base>

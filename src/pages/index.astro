@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+const titulo = 'RedactorApp · Del dictado al documento clínico, en segundos';
+const descripcion = 'RedactorApp convierte su dictado, las fotos y los PDF de los estudios en texto clínico organizado por secciones, listo para copiar a la historia clínica. Consulta, evolución, descripción quirúrgica e interconsulta.';
+const esquema = [{ '@type': 'SoftwareApplication', name: 'RedactorApp', applicationCategory: 'MedicalApplication', operatingSystem: 'Web', url: 'https://redactorapp.com/', description: descripcion, inLanguage: 'es' }];
+---
+
+<Base titulo={titulo} descripcion={descripcion} esquema={esquema}>
+<section class="hero"><div class="wrap">
+ <span class="k">Para médicos especialistas y sus equipos</span>
+ <h1>Del dictado al documento clínico, <em>en segundos.</em></h1>
+ <p class="lead">Dicte, fotografíe un estudio o suba un PDF. RedactorApp lo transcribe, lo organiza por secciones y le devuelve un texto clínico bien redactado, listo para copiar a su historia clínica.</p>
+ <div class="ctas"><a class="btn btn-p" href="https://app.redactorapp.com/accounts/register/">Crear mi cuenta</a><a class="btn btn-g" href="#como">Ver cómo funciona</a></div>
+ <div class="chips"><span class="chip">Audio</span><span class="chip">Fotos de estudios</span><span class="chip">PDF</span><span class="chip">Plantillas propias</span><span class="chip">Multiespecialidad</span></div>
+ <div class="video"><video src="/img/flujo-qr.mp4" poster="/img/flujo-qr-poster.jpg" autoplay muted loop playsinline></video></div>
+</div></section>
+
+<section id="como"><div class="wrap">
+ <div class="sh"><span class="k">No es solo audio</span><h2>Todo lo que llega a la consulta, convertido en texto clínico</h2><p>La información del paciente no siempre viene dictada. Por eso RedactorApp también lee lo que usted fotografía o descarga.</p></div>
+ <div class="inputs">
+  <div class="in"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg></div><h3>Dictado</h3><p>Grabe un solo audio libre o vaya sección por sección. La IA detecta a qué parte de la historia pertenece cada frase y no completa lo que usted no dijo.</p></div>
+  <div class="in"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg></div><h3>Fotos de estudios</h3><p>Tome una foto de un laboratorio, una ecografía o una orden y el texto pasa a la sección de resultados, sin transcribir a mano.</p></div>
+  <div class="in"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></div><h3>PDF</h3><p>Suba informes y epicrisis en PDF. RedactorApp extrae lo relevante y lo integra con lo que ya tiene en la nota.</p></div>
+ </div>
+ <p class="arrow">↓ &nbsp; ORGANIZA · MEJORA LA REDACCIÓN · ELIMINA DUPLICADOS &nbsp; ↓</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap split">
+ <div class="tx"><span class="k">Celular + computador</span><h2>Escanee el QR y dicte desde el celular</h2><p>Abra la consulta en el computador, escanee el código y use el celular como micrófono y cámara. Lo que grabe o fotografíe aparece en la nota del computador.</p>
+ <ul class="ck"><li>Sin instalar nada: el enlace abre en el navegador del celular</li><li>Sesión temporal que expira sola</li><li>Audio, fotos o PDF desde el mismo enlace</li></ul></div>
+ <div class="shot" style="max-width:360px;justify-self:center"><img src="/img/celular.jpg" alt="Captura desde el celular con RedactorApp"></div>
+</div></section>
+
+<section id="modulos" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+ <div class="sh"><span class="k">Módulos</span><h2>Un módulo para cada documento que usted escribe</h2><p>La misma forma de trabajar para la consulta, la ronda, el quirófano y la interconsulta.</p></div>
+ <div class="tabs"><button class="tab on" data-p="m1">Consulta</button><button class="tab" data-p="m2">Evolución</button><button class="tab" data-p="m3">Descripción quirúrgica</button><button class="tab" data-p="m4">Interconsulta</button></div>
+ <div class="panel mods on" id="m1"><div><h3>Consulta</h3><p>Enfermedad actual, antecedentes, examen físico, resultados, análisis, plan y recomendaciones para el paciente. Calcula el IMC y copia por sección o todo de una vez.</p><ul class="ck"><li>Modo de un solo audio o por secciones</li><li>Consideraciones diagnósticas sugeridas</li><li>Exportación a Word</li></ul></div><div class="shot"><img src="/img/consulta.jpg" alt="Módulo Consulta"></div></div>
+ <div class="panel mods" id="m2"><div><h3>Evolución</h3><p>La nota diaria del paciente hospitalizado: subjetivo, examen físico, signos vitales, paraclínicos, procedimientos, análisis y plan, integrando la evolución previa con los datos nuevos del día.</p><ul class="ck"><li>Pegue la evolución de ayer y dicte lo nuevo</li><li>Ronda por clínica y cama</li></ul></div><div class="shot"><img src="/img/evolucion.jpg" alt="Módulo Evolución"></div></div>
+ <div class="panel mods" id="m3"><div><h3>Descripción quirúrgica</h3><p>Dicte el procedimiento al salir del quirófano y obtenga la descripción operatoria y la nota quirúrgica con hallazgos, técnica, sangrado y complicaciones.</p><ul class="ck"><li>Plantillas por procedimiento</li><li>Códigos CUPS frecuentes</li><li>Lectura de insumos en la hoja de gasto</li></ul></div><div class="shot"><img src="/img/descripcion.jpg" alt="Descripción quirúrgica"></div></div>
+ <div class="panel mods" id="m4"><div><h3>Respuesta a interconsulta</h3><p>Tome la historia de origen, agregue sus hallazgos como especialista y genere una respuesta clara para el servicio que consulta.</p></div><div class="shot"><img src="/img/interconsulta.jpg" alt="Respuesta a interconsulta"></div></div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+ <div class="sh"><span class="k">Procedimientos complejos</span><h2>Los insumos de la hoja de gasto, en la descripción</h2><p>En procedimientos como la reparación endovascular de aorta, la lista de insumos es larga y fácil de omitir. RedactorApp los detecta en la foto de la hoja de gasto y los incluye en el documento.</p></div>
+ <div class="ins">
+  <div class="sheet"><span class="tag">FOTO DE LA HOJA DE GASTO</span>
+   <div class="row"><span>Endoprótesis aórtica bifurcada, cuerpo principal</span><b>1</b></div>
+   <div class="row"><span>Extensión ilíaca</span><b>2</b></div>
+   <div class="row"><span>Balón de moldeo aórtico</span><b>1</b></div>
+   <div class="row"><span>Sistema de cierre vascular percutáneo</span><b>2</b></div>
+   <div class="row"><span>Introductor 18 Fr</span><b>2</b></div>
+   <div class="row"><span>Guía extrarrígida 260 cm</span><b>1</b></div>
+   <div class="row" style="border:0"><span>Catéter pigtail marcado</span><b>1</b></div>
+  </div>
+  <div class="shot" style="border-color:#26325f"><img src="/img/descripcion.jpg" alt="Insumos detectados en la descripción quirúrgica"></div>
+ </div>
+ <p style="text-align:center;margin-top:22px;font-size:14px">Ejemplo con un caso ficticio.</p>
+</div></section>
+
+<section><div class="wrap split rev">
+ <div class="tx"><span class="k">A su manera</span><h2>Sus plantillas, su especialidad</h2><p>Suba las plantillas que ya usa y elija una predeterminada por sección o por procedimiento. RedactorApp redacta con el vocabulario de su especialidad, de cirugía vascular a medicina interna, pediatría o medicina familiar.</p>
+ <ul class="ck"><li>Importe plantillas propias</li><li>Una predeterminada por sección</li><li>Multiespecialidad: cada miembro trabaja con la suya</li></ul></div>
+ <div class="shot"><img src="/img/plantillas.jpg" alt="Gestor de plantillas"></div>
+</div></section>
+
+<section id="equipo" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+ <div class="sh"><span class="k">Para su equipo</span><h2>Lo paga el especialista. Sus residentes y fellows entran patrocinados.</h2><p>Cree su grupo, invite a residentes, fellows, internos o asistentes, y patrocínelos desde su plan. Ellos trabajan con la misma herramienta, sin pagar una cuenta aparte.</p></div>
+ <div class="team">
+  <div class="plan"><h3>Solo</h3><p class="sub">Para el especialista que trabaja por su cuenta.</p><ul><li>Consulta, evolución, descripción e interconsulta</li><li>Plantillas propias</li><li>Captura desde el celular</li></ul></div>
+  <div class="plan hi"><span class="k" style="font-size:11px">Para grupos con residentes</span><h3>Equipo</h3><p class="sub">Para el especialista con residentes o fellows a cargo.</p><ul><li>Todo lo del plan Solo</li><li>Hasta 5 auxiliares patrocinados</li><li>Chat con IA, resumen e ingesta de documentos</li></ul></div>
+  <div class="plan"><h3>Clínica</h3><p class="sub">Para servicios y grupos completos.</p><ul><li>Todo lo del plan Equipo</li><li>Auxiliares ilimitados</li><li>Chat con IA, resumen e ingesta de documentos</li></ul></div>
+ </div>
+ <div class="ctas" style="margin-top:40px"><a class="btn btn-p" href="https://app.redactorapp.com/accounts/register/">Crear mi cuenta</a></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sh"><span class="k">Privacidad clínica</span><h2>Pensado para datos de pacientes</h2></div>
+ <div class="trust">
+  <div><h3>Borradores temporales</h3><p>Lo que dicta mientras trabaja es un borrador que expira automáticamente.</p></div>
+  <div><h3>Almacenamiento cifrado</h3><p>Guardar en el expediente es opcional, cifrado y solo con el consentimiento del grupo.</p></div>
+  <div><h3>Audios que no se quedan</h3><p>Los audios se eliminan después de procesarse, y la sesión del celular se cierra sola.</p></div>
+ </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+ <div class="sh"><span class="k">Preguntas</span><h2>Preguntas frecuentes</h2></div>
+ <details><summary>¿Necesito instalar algo?</summary><p>No. RedactorApp funciona en el navegador del computador, y el celular se conecta escaneando un código QR.</p></details>
+ <details><summary>¿La IA inventa información?</summary><p>No completa lo que usted no mencionó: si una sección no aparece en el dictado, queda vacía para que usted la revise.</p></details>
+ <details><summary>¿Cómo paso el texto a mi historia clínica?</summary><p>Copie una sección, varias seleccionadas o todo el documento, y péguelo en el sistema de historia clínica que ya usa. También puede exportar a Word.</p></details>
+ <details><summary>¿Sirve para mi especialidad?</summary><p>Sí. RedactorApp es multiespecialidad y usted puede subir sus propias plantillas.</p></details>
+ <details><summary>¿Cómo funciona el patrocinio de residentes y fellows?</summary><p>El especialista paga su plan y patrocina desde allí a sus auxiliares: hasta 5 en el plan Equipo e ilimitados en el plan Clínica.</p></details>
+ <p style="text-align:center;margin-top:26px"><a class="btn btn-g" href="/preguntas/">Ver todas las preguntas</a> <a class="btn btn-g" href="/ayuda/">Ir a la ayuda</a></p>
+</div></section>
+
+<section class="final"><div class="wrap">
+ <h2>Termine la nota antes de que entre el siguiente paciente</h2>
+ <p>Dicte, fotografíe o suba el PDF. RedactorApp redacta.</p>
+ <a class="btn btn-p" href="https://app.redactorapp.com/accounts/register/">Crear mi cuenta</a>
+</div></section>
+</Base>
+
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===t.dataset.p));});
+</script>

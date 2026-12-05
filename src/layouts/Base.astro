@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  imagen?: string;
+  tipo?: 'website' | 'article';
+  activo?: 'ayuda' | 'blog' | 'preguntas' | '';
+  esquema?: object[];
+}
+const { titulo, descripcion, imagen = '/img/flujo-qr-poster.jpg', tipo = 'website', activo = '', esquema = [] } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site).toString();
+const imagenAbs = new URL(imagen, Astro.site).toString();
+const registro = 'https://app.redactorapp.com/accounts/register/';
+const ld = esquema.length
+  ? JSON.stringify({ '@context': 'https://schema.org', '@graph': esquema })
+  : '';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="canonical" href={canonica} />
+    <link rel="alternate" type="application/rss+xml" title="Blog de RedactorApp" href="/blog/rss.xml" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={imagenAbs} />
+    <meta property="og:locale" content="es" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" />
+    {ld && <script type="application/ld+json" set:html={ld} />}
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/img/logo.png" alt="" /><span>RedactorApp<small>REDACCIÓN CLÍNICA · IA</small></span></a>
+        <nav>
+          <a href="/#como">Cómo funciona</a>
+          <a href="/#modulos">Módulos</a>
+          <a href="/ayuda/" class:list={[{ on: activo === 'ayuda' }]}>Ayuda</a>
+          <a href="/blog/" class:list={[{ on: activo === 'blog' }]}>Blog</a>
+          <a href="/preguntas/" class:list={[{ on: activo === 'preguntas' }]}>Preguntas</a>
+          <a class="btn btn-p" href={registro}>Crear cuenta</a>
+        </nav>
+        <details class="menu">
+          <summary>Menú</summary>
+          <div>
+            <a href="/#como">Cómo funciona</a>
+            <a href="/#modulos">Módulos</a>
+            <a href="/#equipo">Para su equipo</a>
+            <a href="/ayuda/">Ayuda</a>
+            <a href="/blog/">Blog</a>
+            <a href="/preguntas/">Preguntas frecuentes</a>
+            <a href={registro}>Crear cuenta</a>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} RedactorApp</span>
+        <nav>
+          <a href="/ayuda/">Ayuda</a>
+          <a href="/preguntas/">Preguntas frecuentes</a>
+          <a href="/blog/">Blog</a>
+          <a href="https://app.redactorapp.com/accounts/login/">Ingresar</a>
+        </nav>
+        <span>Las imágenes muestran un caso clínico ficticio.</span>
+      </div>
+    </footer>
+  </body>
+</html>

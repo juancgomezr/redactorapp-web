@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { fechaLarga } from '../data/blog';
+
+interface Props { lista: CollectionEntry<'blog'>[]; destacar?: boolean }
+const { lista, destacar = false } = Astro.props;
+---
+
+<ul class:list={['arts', { 'arts--d': destacar }]}>
+  {lista.map((a) => (
+    <li class="art">
+      <a href={`/blog/${a.id}/`} class="art__foto" tabindex="-1" aria-hidden="true">
+        <Image src={a.data.imagen} alt="" widths={[400, 720]} sizes="(min-width: 880px) 33vw, 100vw" />
+      </a>
+      <div>
+        <p class="art__fecha"><time datetime={a.data.fecha.toISOString()}>{fechaLarga(a.data.fecha)}</time></p>
+        <h3><a href={`/blog/${a.id}/`}>{a.data.titulo}</a></h3>
+        <p>{a.data.descripcion}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .arts{list-style:none;display:grid;gap:40px 28px}
+  @media (min-width:720px){.arts{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1060px){
+    .arts{grid-template-columns:repeat(3,1fr)}
+    .arts--d .art:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr;gap:44px;align-items:center}
+    .arts--d .art:first-child h3{font-size:34px}
+  }
+  .art__foto{display:block;aspect-ratio:16/10;overflow:hidden;margin-bottom:16px;background:#eef3ff;border:1px solid var(--line)}
+  .art__foto :global(img){width:100%;height:100%;object-fit:cover}
+  .art__fecha{font-size:13px;color:var(--mut);margin-bottom:6px;font-family:'IBM Plex Mono'}
+  .art h3{font-size:22px;margin-bottom:8px}
+  .art h3 a:hover{color:var(--blue2)}
+  .art p:last-child{color:var(--mut)}
+</style>
