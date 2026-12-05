@@ -171,6 +171,11 @@ ul.ck li:after{content:"";position:absolute;left:5px;top:17px;width:10px;height:
 .plan.hi .sub,.plan.hi li{color:#c4cdee}
 .plan.hi li{border-color:#ffffff1c}
 .plan h3{font-size:28px}
+.plan .precio{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;letter-spacing:-.02em;margin:0 0 18px;color:var(--ink)}
+.plan .precio .mon{font-family:'IBM Plex Mono';font-size:13px;letter-spacing:.15em;color:var(--mut);vertical-align:super}
+.plan .precio .per{font-family:'IBM Plex Sans';font-weight:500;font-size:16px;color:var(--mut)}
+.plan.hi .precio{color:#fff}.plan.hi .precio .mon,.plan.hi .precio .per{color:#c4cdee}
+.nota-precios{text-align:center;color:var(--mut);font-size:14px;margin-top:28px}
 .plan .sub{color:var(--mut);margin:6px 0 18px;min-height:52px}
 .plan li{list-style:none;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
 .cinta{display:inline-block;background:var(--grad);color:#fff;font-size:11px;font-family:'IBM Plex Mono';letter-spacing:.18em;padding:5px 10px;border-radius:999px;margin-bottom:12px}
