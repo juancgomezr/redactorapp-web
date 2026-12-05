@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+const correo = 'contacto@redactorapp.com';
+---
+<Base titulo="Política de tratamiento de datos personales | RedactorApp" descripcion="Cómo Vascular Health SAS trata los datos personales de los usuarios de RedactorApp y de los pacientes cuya información se procesa, según la Ley 1581 de 2012.">
+  <section class="cab">
+    <div class="wrap">
+      <p class="migas"><a href="/">Inicio</a> / Tratamiento de datos</p>
+      <span class="k">Ley 1581 de 2012</span>
+      <h1>Política de tratamiento de datos personales</h1>
+      <p>Cómo protegemos sus datos y los de sus pacientes.</p>
+    </div>
+  </section>
+  <article class="legal">
+    <p class="fecha">Vigente desde el 5 de diciembre de 2026</p>
+
+    <h2>1. Quién es responsable</h2>
+    <p>RedactorApp es un servicio de Vascular Health SAS, con domicilio en Medellín, Colombia. Correo para todo lo relacionado con datos personales: <a href={`mailto:${correo}`}>{correo}</a>.</p>
+    <p>Esta política se rige por la Ley 1581 de 2012, el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015) y las demás normas colombianas sobre protección de datos personales.</p>
+
+    <h2>2. Dos tipos de datos y dos papeles distintos</h2>
+    <ul>
+      <li><strong>Datos de los usuarios</strong> (médicos, residentes, fellows y personal administrativo que crean una cuenta): Vascular Health SAS es el <strong>responsable</strong> del tratamiento.</li>
+      <li><strong>Datos de los pacientes</strong> que el usuario dicta, fotografía o sube: el médico o la institución que usa RedactorApp es el responsable, porque es quien tiene la relación con el paciente y la autorización para tratar su información de salud. Vascular Health SAS actúa como <strong>encargado</strong>: procesa esos datos solo para prestar el servicio y siguiendo las instrucciones del usuario.</li>
+    </ul>
+
+    <h2>3. Qué datos tratamos y para qué</h2>
+    <p><strong>De los usuarios:</strong> nombre, correo, especialidad, institución o grupo, rol dentro del grupo, datos de uso del servicio y datos de facturación. Los usamos para crear y administrar la cuenta, prestar el servicio, adaptar la redacción a la especialidad, gestionar los grupos y el patrocinio de auxiliares, cobrar la suscripción, dar soporte y enviar avisos sobre el servicio.</p>
+    <p><strong>De los pacientes:</strong> el contenido de los audios, fotos, PDF, pantallazos y textos que el usuario ingresa, que puede incluir datos de salud. Los usamos únicamente para transcribirlos, organizarlos y redactar el documento clínico que el usuario solicita. No los usamos para publicidad, no los vendemos y no los usamos para crear perfiles de los pacientes.</p>
+
+    <h2>4. Datos sensibles</h2>
+    <p>Los datos de salud son datos sensibles. El usuario se compromete a contar con la autorización del paciente cuando la ley lo exija y a ingresar solo la información necesaria para el documento que va a redactar. Ningún usuario está obligado a entregar datos sensibles sobre sí mismo.</p>
+
+    <h2>5. Cuánto tiempo guardamos la información</h2>
+    <ul>
+      <li>Los audios se eliminan después de procesarse.</li>
+      <li>Los borradores de trabajo vencen y se borran solos (hoy, a las 2 horas).</li>
+      <li>Los mensajes del asistente de Telegram se borran del chat a las 12 horas.</li>
+      <li>El almacenamiento permanente de pacientes solo se activa si el administrador del grupo lo acepta expresamente. En ese caso los datos se guardan cifrados mientras la cuenta esté activa o hasta que el usuario los elimine.</li>
+      <li>Los datos de la cuenta se conservan mientras esté activa y, después, solo el tiempo que exijan las obligaciones legales, contables o tributarias.</li>
+    </ul>
+
+    <h2>6. Proveedores y transferencia internacional</h2>
+    <p>Para prestar el servicio usamos proveedores que tratan datos por cuenta nuestra:</p>
+    <ul>
+      <li><strong>OpenAI</strong> (Estados Unidos): transcripción del audio y redacción del texto. Según sus condiciones para empresas, no usa los datos enviados por su API para entrenar sus modelos.</li>
+      <li><strong>Hostinger</strong>: servidores donde funciona la aplicación.</li>
+      <li><strong>Stripe</strong>: procesamiento de pagos. Nosotros no recibimos ni guardamos los datos completos de su tarjeta.</li>
+      <li><strong>Telegram</strong>: solo si el usuario decide vincular el asistente de Telegram.</li>
+    </ul>
+    <p>Algunos de estos proveedores están fuera de Colombia, por lo que hay transmisión internacional de datos. Al aceptar esta política, el usuario autoriza esa transmisión. Vascular Health SAS elige proveedores con medidas de seguridad adecuadas y les exige tratar los datos solo para prestar su servicio.</p>
+
+    <h2>7. Seguridad</h2>
+    <p>Los datos clínicos guardados se cifran, las conexiones usan HTTPS, el acceso al celular por QR vence a los 30 minutos y cada usuario solo ve la información de su cuenta o de su grupo según su rol. Ningún sistema es infalible: si ocurre un incidente que afecte sus datos, se lo informaremos y lo reportaremos a la Superintendencia de Industria y Comercio cuando corresponda.</p>
+
+    <h2>8. Sus derechos</h2>
+    <p>Como titular de datos personales usted puede:</p>
+    <ul>
+      <li>Conocer, actualizar y rectificar sus datos.</li>
+      <li>Pedir prueba de la autorización que nos dio.</li>
+      <li>Saber cómo hemos usado sus datos.</li>
+      <li>Revocar la autorización o pedir que borremos sus datos, cuando no exista un deber legal o contractual de conservarlos.</li>
+      <li>Presentar quejas ante la Superintendencia de Industria y Comercio, después de haber hecho su reclamo ante nosotros.</li>
+      <li>Acceder gratis a sus datos.</li>
+    </ul>
+    <p>Si usted es paciente y quiere ejercer sus derechos sobre su información clínica, diríjase primero al médico o a la institución que lo atendió, que es el responsable. Si nos escribe, le trasladaremos la solicitud.</p>
+
+    <h2>9. Cómo hacer una consulta o un reclamo</h2>
+    <p>Escriba a <a href={`mailto:${correo}`}>{correo}</a> con su nombre, su número de identificación, un dato de contacto, la descripción de lo que pide y, si aplica, los documentos de soporte.</p>
+    <ul>
+      <li><strong>Consultas:</strong> respondemos en máximo 10 días hábiles, prorrogables hasta 5 días hábiles más avisándole el motivo.</li>
+      <li><strong>Reclamos</strong> (corrección, actualización, supresión o revocatoria): respondemos en máximo 15 días hábiles, prorrogables hasta 8 días hábiles más avisándole el motivo. Si al reclamo le falta información, le pediremos completarla dentro de los 5 días siguientes.</li>
+    </ul>
+
+    <h2>10. Cookies y medición</h2>
+    <p>Este sitio puede usar herramientas de medición para saber cuántas personas lo visitan y qué secciones les sirven. No usamos cookies de publicidad.</p>
+
+    <h2>11. Cambios a esta política</h2>
+    <p>Si cambiamos esta política de forma importante, lo avisaremos en el sitio o por correo antes de aplicar el cambio. La fecha de vigencia siempre aparece al inicio de esta página.</p>
+  </article>
+</Base>

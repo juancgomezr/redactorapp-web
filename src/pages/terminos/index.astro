@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+const correo = 'contacto@redactorapp.com';
+---
+<Base titulo="Términos y condiciones | RedactorApp" descripcion="Condiciones de uso de RedactorApp, el servicio de Vascular Health SAS que convierte dictado, fotos y PDF en texto clínico.">
+  <section class="cab">
+    <div class="wrap">
+      <p class="migas"><a href="/">Inicio</a> / Términos y condiciones</p>
+      <span class="k">Condiciones de uso</span>
+      <h1>Términos y condiciones</h1>
+      <p>Lo que puede esperar de RedactorApp y lo que esperamos de usted.</p>
+    </div>
+  </section>
+  <article class="legal">
+    <p class="fecha">Vigentes desde el 5 de diciembre de 2026</p>
+
+    <h2>1. Quiénes somos</h2>
+    <p>RedactorApp es un servicio de Vascular Health SAS, con domicilio en Medellín, Colombia (contacto: <a href={`mailto:${correo}`}>{correo}</a>). Al crear una cuenta o usar el servicio, usted acepta estos términos y la <a href="/privacidad/">política de tratamiento de datos personales</a>.</p>
+
+    <h2>2. Qué es el servicio</h2>
+    <p>RedactorApp convierte el dictado, las fotos, los PDF y los pantallazos que usted ingresa en texto clínico organizado por secciones, para que usted lo revise y lo copie a su sistema de historia clínica. Incluye módulos de consulta, evolución, descripción quirúrgica e interconsulta, plantillas propias, grupos de trabajo y un asistente opcional en Telegram.</p>
+
+    <h2>3. Es una herramienta de apoyo, no un acto médico</h2>
+    <ul>
+      <li>RedactorApp redacta y organiza. No diagnostica, no prescribe y no decide conductas.</li>
+      <li>El texto lo genera inteligencia artificial y puede contener errores u omisiones. <strong>Usted debe revisar y corregir cada texto antes de usarlo.</strong> La responsabilidad sobre el contenido de la historia clínica, los diagnósticos y las decisiones médicas es siempre del profesional que firma.</li>
+      <li>RedactorApp no es un sistema de historia clínica y no reemplaza la historia clínica legal que exige la Resolución 1995 de 1999 y demás normas aplicables.</li>
+      <li>Las consideraciones diagnósticas sugeridas son orientativas y deben valorarse con criterio clínico.</li>
+    </ul>
+
+    <h2>4. Su cuenta</h2>
+    <ul>
+      <li>El servicio está dirigido a profesionales de la salud, estudiantes de posgrado y personal administrativo que trabaja con ellos.</li>
+      <li>Debe dar información verdadera, cuidar su contraseña y avisarnos si sospecha un uso no autorizado de su cuenta.</li>
+      <li>La cuenta es personal. Quien administra un grupo responde por las personas que invita y por los roles que les asigna.</li>
+    </ul>
+
+    <h2>5. Datos de sus pacientes</h2>
+    <p>Usted es responsable de los datos de sus pacientes: de contar con su autorización cuando la ley lo exija y de ingresar solo la información necesaria. Vascular Health SAS trata esos datos como encargado, solo para prestar el servicio, según la <a href="/privacidad/">política de tratamiento de datos</a>.</p>
+
+    <h2>6. Uso aceptable</h2>
+    <p>No está permitido usar RedactorApp para fines ilegales, ingresar datos sin autorización, intentar acceder a cuentas ajenas, afectar el funcionamiento del servicio, copiarlo o revenderlo sin autorización. Podemos suspender una cuenta que incumpla estos términos.</p>
+
+    <h2>7. Planes, pagos y cancelación</h2>
+    <ul>
+      <li>Los planes y precios vigentes se muestran dentro de la aplicación antes de pagar.</li>
+      <li>Las suscripciones se cobran por periodos y se renuevan automáticamente hasta que usted las cancele. Puede cancelar en cualquier momento desde la aplicación; el acceso sigue hasta el final del periodo ya pagado.</li>
+      <li>En los planes de equipo, el especialista paga y sus auxiliares (residentes, fellows u otros miembros) usan el servicio patrocinados por esa suscripción. Si la suscripción termina, los auxiliares pierden ese acceso.</li>
+      <li>Si cambian los precios, se lo avisaremos antes de su siguiente renovación.</li>
+      <li>Los pagos los procesa Stripe. Sus derechos como consumidor, cuando apliquen, se rigen por la Ley 1480 de 2011.</li>
+    </ul>
+
+    <h2>8. Plantillas y contenido</h2>
+    <p>Las plantillas y textos que usted sube siguen siendo suyos. Nos da permiso de usarlos solo para prestarle el servicio. RedactorApp, su marca, su diseño y su software pertenecen a sus titulares.</p>
+
+    <h2>9. Disponibilidad</h2>
+    <p>Trabajamos para que el servicio esté disponible y funcione bien, pero puede tener interrupciones por mantenimiento, fallas de proveedores o causas fuera de nuestro control. Guarde en su sistema de historia clínica lo que necesite conservar: los borradores de RedactorApp vencen.</p>
+
+    <h2>10. Responsabilidad</h2>
+    <p>En la medida en que la ley lo permita, Vascular Health SAS no responde por daños derivados de no revisar el texto antes de usarlo, de decisiones clínicas tomadas con base en él ni de interrupciones del servicio. Nada en estos términos limita los derechos que la ley colombiana le reconoce y que no pueden renunciarse.</p>
+
+    <h2>11. Cambios y terminación</h2>
+    <p>Podemos actualizar estos términos; si el cambio es importante lo avisaremos antes de aplicarlo. Usted puede dejar de usar el servicio y cancelar su cuenta en cualquier momento.</p>
+
+    <h2>12. Ley aplicable</h2>
+    <p>Estos términos se rigen por las leyes de la República de Colombia. Para cualquier duda o reclamo, escríbanos a <a href={`mailto:${correo}`}>{correo}</a>.</p>
+  </article>
+</Base>

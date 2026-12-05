@@ -296,3 +296,10 @@ footer nav a{margin:0;font-size:14px;color:var(--soft)}
  .marquee span{font-size:18px}
 }
 main{min-height:62vh}
+/* Documentos legales */
+.legal{max-width:820px;margin:0 auto;padding:56px 24px 80px}
+.legal h2{font-size:24px;margin:36px 0 10px}
+.legal p,.legal li{color:var(--mut);margin-bottom:10px;line-height:1.7}
+.legal ul{padding-left:22px;margin-bottom:12px}
+.legal a{color:var(--blue2)}
+.legal .fecha{font-family:'IBM Plex Mono';font-size:13px;color:var(--soft)}
