@@ -26,7 +26,10 @@ const ld = esquema.length
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
-    <link rel="icon" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0A1636" />
     <link rel="canonical" href={canonica} />
     <link rel="alternate" type="application/rss+xml" title="Blog de RedactorApp" href="/blog/rss.xml" />
     <meta property="og:type" content={tipo} />
@@ -43,7 +46,7 @@ const ld = esquema.length
   <body>
     <header>
       <div class="wrap">
-        <a class="brand" href="/"><img src="/img/logo.png" alt="" /><span>RedactorApp<small>REDACCIÓN CLÍNICA · IA</small></span></a>
+        <a class="brand" href="/"><img src="/img/icono.svg" alt="" width="38" height="38" /><span>Redactor<b>App</b><small>REDACCIÓN CLÍNICA · IA</small></span></a>
         <nav>
           <a href="/#como">Cómo funciona</a>
           <a href="/#modulos">Módulos</a>
