@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import AvisoCookies from '../components/AvisoCookies.astro';
 
 interface Props {
   titulo: string;
@@ -14,6 +15,8 @@ const canonica = new URL(Astro.url.pathname, Astro.site).toString();
 const imagenAbs = new URL(imagen, Astro.site).toString();
 const registro = 'https://app.redactorapp.com/accounts/register/';
 const ingreso = 'https://app.redactorapp.com/accounts/login/';
+// Google Analytics 4: propiedad redactorapp.com (569775533). PUBLIC_GA_ID al construir lo reemplaza.
+const gaId: string = import.meta.env.PUBLIC_GA_ID || 'G-47BY8DGT3M';
 const ld = esquema.length
   ? JSON.stringify({ '@context': 'https://schema.org', '@graph': esquema })
   : '';
@@ -42,6 +45,28 @@ const ld = esquema.length
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" />
     {ld && <script type="application/ld+json" set:html={ld} />}
+    {
+      gaId && (
+        <>
+          <script is:inline define:vars={{ gaId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            window.gtag = gtag;
+            var guardado = null;
+            try { guardado = localStorage.getItem('consentimiento-cookies'); } catch (e) {}
+            gtag('consent', 'default', {
+              analytics_storage: guardado === 'aceptado' ? 'granted' : 'denied',
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+            });
+            gtag('js', new Date());
+            gtag('config', gaId);
+          </script>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+        </>
+      )
+    }
   </head>
   <body>
     <header>
@@ -84,9 +109,11 @@ const ld = esquema.length
           <a href={ingreso}>Iniciar sesión</a>
           <a href="/terminos/">Términos</a>
           <a href="/privacidad/">Tratamiento de datos</a>
+          {gaId && <a href="#" data-abrir-cookies>Cookies</a>}
         </nav>
         <span>Las imágenes muestran un caso clínico ficticio.</span>
       </div>
     </footer>
+    {gaId && <AvisoCookies />}
   </body>
 </html>
