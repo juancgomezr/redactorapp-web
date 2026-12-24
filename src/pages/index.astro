@@ -94,12 +94,49 @@ const ambitos = ['Cirugía vascular', 'Medicina interna', 'Pediatría', 'Medicin
   <!-- MÓDULOS -->
   <section id="modulos" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
     <div class="wrap">
-      <div class="sh rv"><span class="k">Módulos</span><h2>Un módulo para cada documento que usted firma</h2><p>La misma forma de trabajar en la consulta, la ronda, el quirófano y la interconsulta.</p></div>
-      <div class="tabs rv"><button class="tab on" data-p="m1">Consulta</button><button class="tab" data-p="m2">Evolución</button><button class="tab" data-p="m3">Descripción quirúrgica</button><button class="tab" data-p="m4">Interconsulta</button></div>
-      <div class="panel mods on" id="m1"><div><h3>Consulta</h3><p>Enfermedad actual, antecedentes, examen físico, resultados, análisis, plan y recomendaciones para el paciente. Calcula el IMC y copia por sección o todo de una vez.</p><ul class="ck"><li>Modo de 1 audio o por secciones</li><li>Consideraciones diagnósticas sugeridas para que usted las valore</li><li>Exportación a Word</li></ul></div><div class="shot"><img src="/img/consulta.jpg" alt="Módulo Consulta con un caso ficticio" loading="lazy" /></div></div>
-      <div class="panel mods" id="m2"><div><h3>Evolución</h3><p>La nota diaria del paciente hospitalizado: subjetivo, examen físico, signos vitales, paraclínicos, procedimientos, análisis y plan.</p><ul class="ck"><li>Pegue la evolución de ayer y dicte solo lo nuevo</li><li>Ronda por clínica y cama</li></ul></div><div class="shot"><img src="/img/evolucion.jpg" alt="Módulo Evolución con un caso ficticio" loading="lazy" /></div></div>
-      <div class="panel mods" id="m3"><div><h3>Descripción quirúrgica</h3><p>Dicte al salir del quirófano y obtenga la descripción operatoria con hallazgos, técnica, sangrado y complicaciones.</p><ul class="ck"><li>Plantillas por procedimiento</li><li>Códigos CUPS sugeridos</li><li>Insumos tomados de la hoja de gasto</li></ul></div><div class="shot"><img src="/img/descripcion.jpg" alt="Descripción quirúrgica con un caso ficticio" loading="lazy" /></div></div>
-      <div class="panel mods" id="m4"><div><h3>Respuesta a interconsulta</h3><p>Traiga la historia de origen, agregue su concepto como especialista y genere una respuesta clara para el servicio que consulta.</p></div><div class="shot"><img src="/img/interconsulta.jpg" alt="Respuesta a interconsulta con un caso ficticio" loading="lazy" /></div></div>
+      <div class="sh rv"><span class="k">Módulos</span><h2>Un módulo para cada documento que usted firma</h2><p>La misma forma de trabajar en la consulta, la ronda, el quirófano y la interconsulta. Cada módulo redacta como su especialidad: elija la suya entre 86 especialidades y subespecialidades.</p></div>
+      <div class="tabs rv"><button class="tab on" data-p="m1">Consulta</button><button class="tab" data-p="m2">Evolución</button><button class="tab" data-p="m3">Descripción quirúrgica</button><button class="tab" data-p="m4">Interconsulta</button><button class="tab" data-p="m5">Transcripción rápida</button></div>
+      <div class="panel mods on" id="m1"><div><h3>Consulta</h3><p>Enfermedad actual, antecedentes, examen físico, resultados, análisis, plan y recomendaciones para el paciente. Calcula el IMC y copia por sección o todo de una vez.</p><ul class="ck"><li>Un solo audio o grabación por secciones, con respaldo del audio si se cae la conexión</li><li>Recomendaciones diagnósticas y terapéuticas para que usted las valore</li><li>Guarde la nota en el expediente del paciente o expórtela a Word</li></ul></div><div class="shot"><img src="/img/consulta.jpg" alt="Módulo Consulta con un caso ficticio" loading="lazy" /></div></div>
+      <div class="panel mods" id="m2"><div><h3>Evolución</h3><p>La nota diaria del paciente hospitalizado: identificación, diagnósticos, subjetivo, signos vitales, examen físico, paraclínicos, procedimientos, análisis y plan.</p><ul class="ck"><li>Cargue la evolución de ayer y agregue solo los datos del día: dictado, foto, QR o pantallazo</li><li>Laboratorios ordenados por fecha, con tendencias</li><li>Sintetizar o expandir cada sección, y recomendaciones de alta</li></ul></div><div class="shot"><img src="/img/evolucion.jpg" alt="Módulo Evolución con un caso ficticio" loading="lazy" /></div></div>
+      <div class="panel mods" id="m3"><div><h3>Descripción quirúrgica</h3><p>Dicte al salir del quirófano y obtenga la descripción operatoria con hallazgos, técnica, sangrado y complicaciones.</p><ul class="ck"><li>Plantillas por procedimiento y códigos CUPS sugeridos</li><li>Insumos tomados de la hoja de gasto, en una sección aparte</li><li>Exporta a Word con el nombre del procedimiento y lo suma a la estadística del grupo</li></ul></div><div class="shot"><img src="/img/descripcion.jpg" alt="Descripción quirúrgica con un caso ficticio" loading="lazy" /></div></div>
+      <div class="panel mods" id="m4"><div><h3>Respuesta a interconsulta</h3><p>Traiga la historia de origen, agregue su valoración como especialista y genere una respuesta clara para el servicio que consulta.</p><ul class="ck"><li>Motivo, diagnósticos, antecedentes, examen físico, paraclínicos, análisis y plan</li><li>Responde desde su especialidad</li><li>Recomendaciones diagnósticas y terapéuticas</li></ul></div><div class="shot"><img src="/img/interconsulta.jpg" alt="Respuesta a interconsulta con un caso ficticio" loading="lazy" /></div></div>
+      <div class="panel mods" id="m5"><div><h3>Transcripción rápida</h3><p>Los papeles que trae el paciente, convertidos en texto listo para pegar. Tome hasta 10 fotos desde el computador o escanee el QR con el celular.</p><ul class="ck"><li>Transcribir exámenes: laboratorios, Doppler, TAC, ecografías</li><li>Extraer antecedentes de historias, epicrisis y fórmulas</li><li>Resumir la historia previa, en versión resumida o completa</li></ul></div><div class="shot"><img src="/img/rapida.jpg" alt="Transcripción rápida" loading="lazy" /></div></div>
+    </div>
+  </section>
+
+  <!-- RONDA -->
+  <section id="ronda" class="oscuro">
+    <div class="wrap ronda">
+      <div class="rv">
+        <span class="k">Ronda y expediente</span>
+        <h2>Pase ronda desde el celular</h2>
+        <p>Sus pacientes hospitalizados, por clínica y cama. Al abrir cada uno ve un resumen corto: qué tiene, qué se ha hecho, cómo está y qué queda pendiente.</p>
+        <ul class="ck">
+          <li>Notas de ronda dictadas o escritas: las del especialista en azul y las del residente o el hospitalario en verde</li>
+          <li>Marque a cada paciente como visto y pase al siguiente</li>
+          <li>Pendientes, últimos laboratorios, últimas imágenes y preguntas sobre el paciente</li>
+          <li>Desde el inicio ve quién falta por evolucionar hoy</li>
+        </ul>
+        <p style="margin-top:18px">Cada paciente tiene su expediente: datos, antecedentes, notas de ronda, evoluciones de la hospitalización y documentos. También puede invitar al paciente a subir sus estudios.</p>
+      </div>
+      <div class="cels rv d1">
+        <img src="/img/ronda-clinica.jpg" alt="Lista de pacientes de una clínica en la ronda, caso ficticio" loading="lazy" />
+        <img src="/img/ronda-paciente.jpg" alt="Resumen para ronda de un paciente ficticio" loading="lazy" />
+      </div>
+    </div>
+    <div class="wrap"><div class="shot rv" style="margin-top:56px"><img src="/img/expediente.jpg" alt="Expediente de un paciente ficticio" loading="lazy" /></div><p style="color:#7f8bb8;font-size:14px;margin-top:12px;text-align:center">Pacientes y datos ficticios.</p></div>
+  </section>
+
+  <!-- GRUPO -->
+  <section id="grupo">
+    <div class="wrap">
+      <div class="sh rv"><span class="k">Para el grupo</span><h2>Staff, complicaciones y estadística en el mismo lugar</h2><p>Lo que el servicio necesita para reunirse, aprender de sus casos y medir lo que hace.</p></div>
+      <div class="grupo">
+        <div class="bx rv"><h3>Staff</h3><p>Presente un paciente en tres pasos desde la nota o el expediente. La lista se ordena por fecha del staff, con el motivo y la pregunta para el grupo.</p><img src="/img/staff.jpg" alt="Lista de casos para staff" loading="lazy" /></div>
+        <div class="bx rv d1"><h3>Complicaciones</h3><p>Regístrelas con su gravedad según Clavien-Dindo, llévelas a la junta, analice los factores contributivos y siga el indicador del servicio.</p><img src="/img/complicaciones.jpg" alt="Registro de complicaciones" loading="lazy" /></div>
+        <div class="bx rv"><h3>Estadística</h3><p>Los procedimientos del grupo por fecha, clínica, servicio y cirujano. Se alimenta desde la descripción quirúrgica y se exporta a Excel.</p><img src="/img/estadistica.jpg" alt="Procedimientos del grupo" loading="lazy" /></div>
+        <div class="bx rv d1"><h3>Secretaria</h3><p>Su secretaria crea los expedientes antes de la consulta e invita al paciente a subir estudios e historia clínica. No usa IA ni redacta documentos clínicos.</p><img src="/img/secretaria.jpg" alt="Módulo de secretaria" loading="lazy" /></div>
+      </div>
     </div>
   </section>
 
@@ -110,8 +147,8 @@ const ambitos = ['Cirugía vascular', 'Medicina interna', 'Pediatría', 'Medicin
       <div class="control">
         <div class="ct rv"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><path d="M8 12h8" /></svg></div><h3>No rellena vacíos</h3><p>Si una sección no aparece en el dictado, queda vacía para que usted la complete.</p></div>
         <div class="ct rv d1"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg></div><h3>Usted edita todo</h3><p>Cada sección se puede corregir, limpiar o regenerar antes de copiar.</p></div>
-        <div class="ct rv d2"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z" /></svg></div><h3>Su vocabulario</h3><p>Redacta según su especialidad y con las plantillas que usted ya usa.</p></div>
-        <div class="ct rv d3"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg></div><h3>Datos cuidados</h3><p>Los audios se eliminan tras procesarse y los borradores expiran solos.</p></div>
+        <div class="ct rv d2"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z" /></svg></div><h3>Su vocabulario</h3><p>Redacta como su especialidad y con las plantillas que usted ya usa.</p></div>
+        <div class="ct rv d3"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg></div><h3>Datos cuidados</h3><p>Los expedientes se guardan cifrados, los audios se eliminan tras procesarse y los borradores expiran solos.</p></div>
       </div>
     </div>
   </section>
@@ -143,11 +180,11 @@ const ambitos = ['Cirugía vascular', 'Medicina interna', 'Pediatría', 'Medicin
       <div class="sh rv"><span class="k">Planes y precios</span><h2>Lo paga el especialista. Su equipo entra patrocinado.</h2><p>Cree su grupo, invite a residentes, fellows o médicos hospitalarios, y patrocínelos desde su plan. Ellos trabajan con la misma herramienta sin pagar una cuenta aparte.</p></div>
       <div class="patro rv"><span class="p yo">Usted, especialista</span><span class="fl">→</span><span class="p">Residentes</span><span class="p">Fellows</span><span class="p">Médicos hospitalarios</span></div>
       <div class="team">
-        <div class="plan rv"><h3>Solo</h3><p class="sub">Para el especialista que trabaja por su cuenta.</p><p class="precio"><span class="mon">USD</span> 9,99<span class="per"> / mes</span></p><ul><li>Consulta, evolución, descripción e interconsulta</li><li>Plantillas propias</li><li>Captura desde el celular</li></ul></div>
-        <div class="plan hi rv d1"><span class="cinta">PARA GRUPOS CON RESIDENTES</span><h3>Equipo</h3><p class="sub">Para el especialista con residentes o fellows a cargo.</p><p class="precio"><span class="mon">USD</span> 19,99<span class="per"> / mes</span></p><ul><li>Todo lo del plan Solo</li><li>Hasta 5 auxiliares patrocinados</li><li>Chat con IA, resumen e ingesta de documentos</li></ul></div>
-        <div class="plan rv d2"><h3>Clínica</h3><p class="sub">Para servicios y grupos completos.</p><p class="precio"><span class="mon">USD</span> 29,99<span class="per"> / mes</span></p><ul><li>Todo lo del plan Equipo</li><li>Auxiliares ilimitados</li><li>Chat con IA, resumen e ingesta de documentos</li></ul></div>
+        <div class="plan rv"><h3>Consulta</h3><p class="sub">Para el médico de consultorio.</p><p class="precio"><span class="mon">USD</span> 9,99<span class="per"> / mes</span></p><ul><li>Consulta externa con dictado, fotos y PDF de estudios</li><li>Transcripción rápida y preguntas clínicas</li><li>Plantillas propias y captura desde el celular</li><li>Secretaria individual</li><li>Capacidad de IA mensual incluida</li></ul></div>
+        <div class="plan hi rv d1"><span class="cinta">PARA QUIEN OPERA Y HACE RONDA</span><h3>Quirúrgico / Hospitalario</h3><p class="sub">Para el especialista con pacientes hospitalizados, cirugías y residentes a cargo.</p><p class="precio"><span class="mon">USD</span> 19,99<span class="per"> / mes</span></p><ul><li>Todo lo del plan Consulta</li><li>Evolución, descripción quirúrgica e interconsulta</li><li>Ronda con resumen y preguntas sobre el paciente</li><li>Laboratorios y documentos al expediente</li><li>Hasta 5 auxiliares patrocinados</li><li>Secretaria individual y de grupo</li><li>El doble de capacidad de IA</li></ul></div>
+        <div class="plan rv d2"><h3>Clínica</h3><p class="sub">Para servicios y grupos completos.</p><p class="precio"><span class="mon">USD</span> 29,99<span class="per"> / mes</span></p><ul><li>Todo lo del plan Quirúrgico / Hospitalario</li><li>Staff y estadística del grupo</li><li>Hasta 10 auxiliares patrocinados</li><li>El triple de capacidad de IA</li></ul></div>
       </div>
-      <p class="nota-precios rv">Precios en dólares estadounidenses, por mes. El pago se hace con tarjeta a través de Stripe.</p>
+      <p class="nota-precios rv">Precios en dólares estadounidenses, por mes. El pago se hace con tarjeta a través de Stripe. Si la capacidad de IA del mes se acaba, puede sumar saldo extra por USD 9,99, que no vence. En el plan Quirúrgico / Hospitalario, Estadística se puede agregar como adicional.</p>
       <div style="text-align:center;margin-top:28px" class="rv"><a class="btn btn-p" href={registro}>Crear mi cuenta</a></div>
     </div>
   </section>
@@ -156,11 +193,11 @@ const ambitos = ['Cirugía vascular', 'Medicina interna', 'Pediatría', 'Medicin
   <section id="faq" style="padding-top:0">
     <div class="wrap faq">
       <div class="sh rv"><span class="k">Preguntas</span><h2>Lo que más nos preguntan</h2></div>
-      <details><summary>¿Necesito instalar algo?</summary><p>No. RedactorApp funciona en el navegador del computador, y el celular se conecta escaneando un código QR.</p></details>
+      <details><summary>¿Necesito instalar algo?</summary><p>No. RedactorApp funciona en el navegador del computador y del celular. Si quiere, la agrega a la pantalla de inicio del celular como una app. Para dictar desde el celular mientras trabaja en el computador, escanee el código QR.</p></details>
       <details><summary>¿La IA inventa información?</summary><p>No completa lo que usted no mencionó: si una sección no aparece en el dictado, queda vacía para que usted la revise.</p></details>
       <details><summary>¿Cómo paso el texto a mi historia clínica?</summary><p>Copie una sección, varias seleccionadas o todo el documento, y péguelo en el sistema que ya usa. También puede exportar a Word.</p></details>
       <details><summary>¿Sirve para mi especialidad?</summary><p>Sí. RedactorApp es multiespecialidad y usted puede subir sus propias plantillas.</p></details>
-      <details><summary>¿Cómo funciona el patrocinio de residentes y fellows?</summary><p>El especialista paga su plan y patrocina desde allí a sus auxiliares: hasta 5 en el plan Equipo e ilimitados en el plan Clínica.</p></details>
+      <details><summary>¿Cómo funciona el patrocinio de residentes y fellows?</summary><p>El especialista paga su plan y patrocina desde allí a sus auxiliares: hasta 5 en el plan Quirúrgico / Hospitalario y hasta 10 en el plan Clínica.</p></details>
       <p style="text-align:center;margin-top:28px"><a class="btn btn-g" href="/preguntas/">Ver todas las preguntas</a> <a class="btn btn-g" href="/ayuda/">Ir a la ayuda</a></p>
     </div>
   </section>

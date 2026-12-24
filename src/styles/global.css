@@ -270,7 +270,17 @@ footer nav a{margin:0;font-size:14px;color:var(--soft)}
 .prosa th{background:#eef3ff}
 .prosa blockquote{border-left:3px solid var(--blue);padding:4px 18px;color:var(--mut);margin:20px 0}
 
+/* Ronda y grupo */
+.ronda{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.ronda h2{font-size:clamp(30px,3.8vw,46px);margin:14px 0 16px}
+.cels{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.cels img{display:block;width:100%;border-radius:28px;border:6px solid #1b2a5c;box-shadow:0 40px 80px -30px #000c}
+.cels img:nth-child(2){margin-top:48px}
+.grupo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grupo .bx img{display:block;width:100%;border-radius:12px;margin-top:20px;border:1px solid var(--line)}
 @media (max-width:980px){
+ .ronda,.grupo{grid-template-columns:1fr}
+ .cels img:nth-child(2){margin-top:0}
  nav a:not(.btn){display:none}
  nav .btn{display:none}
  .menu{display:block;position:relative}
